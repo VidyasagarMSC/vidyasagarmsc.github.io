@@ -199,14 +199,15 @@ print()
 # claim into an assertion, so a source is mandatory rather than optional.
 #
 # `evidence` is provenance, not presentation: it is not rendered. It records which
-# rows an organiser confirmed, which rest on a surviving deck, and which rest on
-# the author's own list, so a future edit knows what to re-verify. It still has to
-# be one of the known values -- a typo there would silently misfile the row.
+# rows an organiser confirmed, which rest on a surviving deck, which rest on the
+# organiser's own registration page while the talk is still ahead of us, and which
+# rest on the author's own list, so a future edit knows what to re-verify. It still
+# has to be one of the known values -- a typo there would silently misfile the row.
 
 talk_block = '\n'.join(SRC[SRC.index('  talks: ['):SRC.index('  platforms: [')]) if '  talks: [' in SRC else ''
 if talk_block:
     entries = re.findall(r"\{\s*\n\s*date: '([^']+)',\s*year: (\d{4}),\s*kind: '([^']+)'(.*?)\n    \}", talk_block, re.S)
-    KNOWN_EVIDENCE = {'recording', 'deck', 'certificate', 'self'}
+    KNOWN_EVIDENCE = {'recording', 'deck', 'registration', 'certificate', 'self'}
 
     for d, y, kind, rest in entries:
         label = '%s %s' % (d, kind)
@@ -225,6 +226,17 @@ if talk_block:
         for field in ('title', 'venue', 'role', 'url', 'source'):
             if not re.search(r"\b%s: '" % field, rest):
                 err('talk %s: missing %s' % (label, field))
+        # `links` is the only optional field, so it is also the only one a bad
+        # edit can break without the required-field loop noticing: a link with no
+        # label renders an empty anchor, and one with no url renders a dead one.
+        for lm in re.finditer(r"\{ label: '([^']*)', url: '([^']*)' \}", rest):
+            if not lm.group(1) or not lm.group(2):
+                err('talk %s: a link needs both a label and a url' % label)
+        raw_links = rest.count('links: [')
+        parsed_links = len(re.findall(r"\{ label: '([^']*)', url: '([^']*)' \}", rest))
+        if raw_links != parsed_links:
+            err('talk %s: a link entry is missing its label or url (%d of %d parsed)'
+                % (label, parsed_links, raw_links))
 
     tiers = Counter(re.findall(r"evidence: '([^']+)'", talk_block))
     kinds = Counter(k for _, _, k, _ in entries)

@@ -314,17 +314,35 @@ const researchData = {
   //
   // evidence is provenance, not presentation -- it is not rendered. It records
   // what backs each row so a future edit knows what to re-verify:
-  //   recording   an organiser or publisher page names the session
-  //   deck        a deck or recording exists naming the event
-  //   certificate a certificate or letter from the organiser names session and
-  //               date -- stronger than the author's own list, but the document
-  //               is an image in images/, not a page that can be linked twice
-  //   self        the row rests on the author's own engagement list
+  //   recording    an organiser or publisher page names the session
+  //   deck         a deck or recording exists naming the event
+  //   registration the organiser's own registration page names the session and
+  //                lists the speaker -- the strongest there is before the talk
+  //                has happened, and the reason an upcoming row is not filed
+  //                under `recording` when nothing has been recorded yet
+  //   certificate  a certificate or letter from the organiser names session and
+  //                date -- stronger than the author's own list, but the document
+  //                is an image in images/, not a page that can be linked twice
+  //   self         the row rests on the author's own engagement list
   //
   // role is what was actually done. A panel is not a talk, moderating a Q&A is
   // not presenting, and a track owner owns the track rather than giving one
   // session. source is mandatory: every entry has a page a reader can open.
+  // links is optional and holds the artifacts that belong to a session but are
+  // not the row's primary url -- a second recording, or a deck when the url has
+  // already been spent on the recording. Without it those links are dropped,
+  // and a dropped link is a fact the page stops carrying.
   talks: [
+    {
+      date: '2026-12-16', year: 2026, kind: 'Webinar',
+      title: 'Observability Reloaded: Shifting From Dashboards to Proactive and Autonomous AI-Driven Insights',
+      venue: 'DZone Trend Talk · online, sponsored by groundcover and Palo Alto Networks',
+      role: 'Speaker',
+      detail: 'Live at 1:00–1:30 PM ET on 16 December 2026. Built on DZone’s Observability Reloaded trend report: connecting monitoring practices to reliability, service health and user experience; using intelligent alerting and automated root cause analysis to inform investigation; and balancing autonomous capability against human judgment. On air with Noam Levy (groundcover), Paige Cruz (Palo Alto Networks), Jesse Davis (DZone) and Naga Santhosh Reddy Vootukuri (Microsoft).',
+      url: 'https://web.cvent.com/event/website/8b33f8c9-823d-46c1-9bed-aace8bd90f1c/landingPage',
+      source: 'https://web.cvent.com/event/website/8b33f8c9-823d-46c1-9bed-aace8bd90f1c/landingPage',
+      evidence: 'registration'
+    },
     {
       date: '2026-07-24', year: 2026, kind: 'Lecture',
       title: 'Mathematics Behind Modern AI: Theory, Algorithms, and Research Opportunities',
@@ -353,6 +371,16 @@ const researchData = {
       detail: 'Fifteen sessions on serverless, DevOps, Knative, containers and cloud native, with three keynotes and a cross-track panel.',
       url: 'https://events.bemyapp.com/cloudnativeday',
       source: 'https://events.bemyapp.com/cloudnativeday',
+      evidence: 'recording'
+    },
+    {
+      date: '2019-02-14', year: 2019, kind: 'Webinar',
+      title: 'The quintessential digital App Builder',
+      venue: 'IBM — Digital App Builder beta launch',
+      role: 'Presenter — launch walkthrough',
+      detail: 'The beta launch of IBM Digital App Builder: a drag-and-drop path for citizen developers to add building blocks, connect them to microservices and embed AI capabilities into a multi-channel app.',
+      url: 'https://www.youtube.com/watch?v=czdPxS0Ubh8',
+      source: 'https://www.youtube.com/watch?v=czdPxS0Ubh8',
       evidence: 'recording'
     },
     {
@@ -461,7 +489,8 @@ const researchData = {
       venue: 'Great Indian Developer Summit (GIDS), IISc, Bangalore',
       role: 'Speaker — two talks across the summit',
       detail: 'Patterns-first approach: pick a building block and the services to wire into it, and the console generates a runnable starter project for a mobile app, web app, backend-for-frontend or microservice.',
-      url: 'https://speakerdeck.com/vidyasagarmsc/go-cloud-native-with-ibm-bluemix-developer-console-gids17',
+      url: 'https://www.youtube.com/watch?v=gV8BaRJvSt0',
+      links: [{ label: 'Deck', url: 'https://speakerdeck.com/vidyasagarmsc/go-cloud-native-with-ibm-bluemix-developer-console-gids17' }],
       source: 'https://vmacwrites.wordpress.com/2017/05/05/patterns-first-with-bluemix-developer-console/',
       evidence: 'deck'
     },
@@ -474,6 +503,17 @@ const researchData = {
       url: 'https://www.meetup.com/BlueCoders/',
       source: 'https://vmacwrites.wordpress.com/about/my-contributions-to-developer-community/',
       evidence: 'self'
+    },
+    {
+      date: '2017-03', year: 2017, kind: 'Webinar',
+      title: 'Building a chatbot with ease — IBM Watson Conversation',
+      venue: 'IBM India — published presentation video',
+      role: 'Speaker',
+      detail: 'How Watson Conversation takes a chatbot from an idea to a running bot on IBM Cloud, with the code samples IBM published alongside it.',
+      url: 'https://www.youtube.com/watch?v=9_LgyrXEPm8',
+      links: [{ label: 'Alternate upload', url: 'https://www.youtube.com/watch?v=-ah-1ZUnroA' }],
+      source: 'https://www.youtube.com/watch?v=9_LgyrXEPm8',
+      evidence: 'recording'
     },
     {
       date: '2017-03', year: 2017, kind: 'Meetup',
@@ -504,6 +544,16 @@ const researchData = {
       url: 'https://www.slideshare.net/vidyasagarMachupalli',
       source: 'https://vmacwrites.wordpress.com/about/my-contributions-to-developer-community/',
       evidence: 'self'
+    },
+    {
+      date: '2017-02-17', year: 2017, kind: 'Webinar',
+      title: 'Dialog a tête-à-tête with a bot via Watson',
+      venue: 'Facebook Live — Watson Conversation',
+      role: 'Speaker — live broadcast',
+      detail: 'A live build-and-chat session on Facebook Live, talking to a bot wired to Watson Conversation while walking through how the dialog is assembled.',
+      url: 'https://www.youtube.com/watch?v=hZ-46-BBWf0',
+      source: 'https://www.youtube.com/watch?v=hZ-46-BBWf0',
+      evidence: 'recording'
     },
     {
       date: '2017-02-08', year: 2017, kind: 'Meetup',
@@ -724,18 +774,33 @@ function alsoPublishedLinks(a) {
 
 // Speaking engagements, newest first, written in the author's own voice.
 //
-// Each row links twice: to the session or recording, and to the page that records
-// it. The second link is the one that makes the claim checkable, so it is
-// labelled as the source rather than left as an anonymous second arrow.
+// Each row links to the session or recording, to any artifact that belongs to
+// it but is not the primary url, and to the page that records it. The last link
+// is the one that makes the claim checkable, so it is labelled as the source
+// rather than left as an anonymous second arrow.
 //
 // The evidence field on each entry is deliberately not rendered. It is an
 // internal record of provenance -- 'recording' where the organiser who ran the
 // event names the session, 'deck' where a deck or recording survives,
-// 'certificate' where the organiser issued a document naming the session and
-// date, 'self' where the entry rests on the author's own list -- kept so a
-// future edit knows which rows to re-verify. It was on screen briefly and read
-// as hedging; the author asked for it to come off, which is a fair editorial
-// call.
+// 'registration' where the organiser's own page lists the speaker for a talk
+// that has not happened yet, 'certificate' where the organiser issued a
+// document naming the session and date, 'self' where the entry rests on the
+// author's own list -- kept so a future edit knows which rows to re-verify. It
+// was on screen briefly and read as hedging; the author asked for it to come
+// off, which is a fair editorial call.
+//
+// Dates arrive at three precisions -- a day, a month, a bare year -- and the
+// list has to order them all together. String comparison happens to give the
+// right answer on today's data, but only because the shorter strings are
+// prefixes of the longer ones. A timestamp key states the rule instead of
+// leaning on that: newest first, so a talk that has not happened yet sits
+// above the ones that have. A bare year is read as the start of that year.
+function talkSortKey(t) {
+  const m = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/.exec(String(t.date || t.year || ''));
+  if (!m) return 0;
+  return Date.UTC(Number(m[1]), Number(m[2] || 1) - 1, Number(m[3] || 1));
+}
+
 function talkDateLabel(t) {
   // Three granularities, because the sources are that precise: a session with a
   // slot time, an event with only a month, and a conference year.
@@ -754,7 +819,7 @@ function renderTalks() {
   const box = document.getElementById('talksList');
   if (!box) return;
   const talks = [...(researchData.talks || [])]
-    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    .sort((a, b) => talkSortKey(b) - talkSortKey(a));
 
   box.innerHTML = talks.map(t => {
     return `<li class="talk-item" data-kind="${t.kind}">
@@ -768,6 +833,7 @@ function renderTalks() {
         <p class="talk-role">${t.role}</p>
         ${t.detail ? `<p class="talk-detail">${t.detail}</p>` : ''}
         <p class="talk-foot">
+          ${(t.links || []).map(l => `<a class="talk-source" href="${l.url}" target="_blank" rel="noopener">${l.label} <i class="fas fa-arrow-up-right-from-square"></i></a>`).join('')}
           <a class="talk-source" href="${t.source}" target="_blank" rel="noopener">Source <i class="fas fa-arrow-up-right-from-square"></i></a>
         </p>
       </div>

@@ -1964,6 +1964,17 @@ html[data-index-density="compact"] .year-group + .year-group { margin-top: 1.5re
   transition: background-color .2s var(--ease-out), color .2s var(--ease-out);
 }
 .cta-btn:hover { background: var(--accent); color: #fff; }
+/* The button is the single primary action; the icon row underneath is for a
+   reader who would rather follow than open a profile. It reuses the contact
+   plate's pills rather than inventing a second set, so the two surfaces on the
+   site stay indistinguishable. */
+.scholar-cta .cta-or {
+  position: relative; display: block;
+  margin: 1.5rem auto .875rem;
+  font-family: var(--font-mono); font-size: var(--t-xs);
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--on-plate-mut);
+}
 
 /* ---------- 35. PHOTO GALLERY ---------- */
 .gallery { columns: 3; column-gap: var(--gap); }
